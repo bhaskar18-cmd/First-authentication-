@@ -1,0 +1,6 @@
+{
+  "name": "Viper",
+  "description": "Mobile-first dark Snake arcade and Capacitor Android shell with Firebase Auth, Chat, and Settings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
