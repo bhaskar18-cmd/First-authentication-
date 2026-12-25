@@ -63,7 +63,13 @@ jobs:
           ./gradlew assembleDebug
      
       - name: Print APK SHA-1
-        run: keytool -printcert -jarfile android/app/build/outputs/apk/debug/app-debug.apk | grep SHA1
+        run: |
+          echo "--- From debug.keystore ---"
+          keytool -list -v -alias androiddebugkey -keystore ~/.android/debug.keystore -storepass android -keypass android | grep -E "SHA1|SHA256" || true
+          echo "--- From APK (apksigner) ---"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          "$APKSIGNER" verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk || true
+
 
      
       - name: Upload APK artifact
